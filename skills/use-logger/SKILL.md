@@ -302,7 +302,7 @@ logger.debug("debug line")
 5. **拦截会覆盖原 handler**：`intercept_logger` 直接赋值 `handlers`，不是追加；重复调用不会叠加同一个 logger 的 handler，但会丢掉原来的文件/控制台 handler。带点名字且 `include_child=False` 时是清空 handler 而不是安装拦截；如果该 logger 又设置了 `propagate=False`，日志会被静默丢弃。
 6. **父子 logger 都拦截会重复**：`useLoggerInterceptUvicorn()` 同时拦截 `uvicorn` 和 `uvicorn.error` 等，默认 `propagate=True` 时一条日志会出现两次；设置子 logger 的 `propagate=False`，或只拦截父 logger + access。
 7. **没有卸载 API**：`useLogger()` 用 `logger.configure(handlers=...)` 移除旧 loguru handler；`intercept_logger` 覆盖标准库 handler。恢复必须在调用前快照 `handlers`、`level`、`propagate`、`disabled`，然后手动还原。
-8. **`useLogger()` 会清空 loguru extra**：`extra` 默认 `{}` 且 `logger.configure(extra=...)` 会 clear；之前 `logger.configure(extra=...)` 或 `logger.bind` 的全局值要重新传。`tz=None` 时之前的 patcher 不会被清除。
+8. **`useLogger()` 会清空 loguru extra**：`extra` 默认 `{}` 且 `logger.configure(extra=...)` 会 clear；之前 `logger.configure(extra=...)` 设置的全局值要重新传。`logger.bind` 的绑定值按调用/实例生效，不受这个全局配置影响。`tz=None` 时之前的 patcher 不会被清除。
 9. **级别不是 `useLogger` 的参数**：`useLogger(level="INFO")` 抛 `TypeError`；写成 `useLogger(handlers=[default_handler(level="INFO")])`。
 10. **`logstash_handler` 默认过滤 uvicorn**：filter 是 `"uvicorn" not in record["name"]`；JSON 日志里看不到 uvicorn 是预期行为，要保留就传 `filter=None`。
 11. **`JsonFormatter` 的异常字段名有误导**：`message` 可能是 traceback 的 repr，`stack_trace` 是去掉换行的 log message（loguru bridge 下还可能包含 traceback）；不要拿 `stack_trace` 当结构化堆栈。
