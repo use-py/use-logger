@@ -8,6 +8,16 @@
     <img src="https://img.shields.io/pypi/pyversions/usepy-plugin-logger.svg" alt="Supported Python versions">
 </a>
 
+## AI Skill
+
+本仓库提供 AI agent 可安装的接入手册：
+
+```bash
+npx skills add use-py/use-logger --skill use-logger
+```
+
+安装后，agent 可按 `SKILL.md` 快速完成初始化、标准库日志拦截、JSON handler 配置和常见问题排查。
+
 #### 安装
 
 > pip install use-logger
