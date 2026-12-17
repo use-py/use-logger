@@ -7,7 +7,7 @@ description: "当需要把 Python 标准 logging（uvicorn/FastAPI、Scrapy、Dj
 
 # use-logger
 
-基准版本：**use-logger 0.2.0**（`pyproject.toml` 版本；当前 main `e719f14`，2026-12-14）。当前 main 的 Python 下限是 **3.11**。
+基准版本：**use-logger 0.2.1**（`pyproject.toml` 版本；当前 main `c05f507`，2026-12-17）。当前 main 的 Python 下限是 **3.11**。
 本文件以仓库 `src/`、`pyproject.toml`、README 和 `tests/` 为准。README 末尾的 Uvicorn 示例目前是不完整的 `fr` 占位，本文件使用实际验证过的写法；README 的 `usepy.plugin` 入口需要额外安装 `usepy`。
 
 ## When to use / When not to use
@@ -32,19 +32,19 @@ description: "当需要把 Python 标准 logging（uvicorn/FastAPI、Scrapy、Dj
 
 ```bash
 # shell：发布版
-python -m pip install "use-logger==0.2.0"
+python -m pip install "use-logger==0.2.1"
 
 # shell：当前 main / 本地开发
 python -m pip install -e .
 ```
 
-预期：`python -c "import use_logger; print(use_logger.useLogger)"` 能导入并打印函数。
+预期：`python -c "import use_logger; print(use_logger.__version__); print(use_logger.useLogger)"` 输出 `0.2.1` 并打印函数。
 
 | 项目 | 值 | 说明 |
 | --- | --- | --- |
 | PyPI 包名 / 导入名 | `use-logger` / `use_logger` | 包名带连字符，导入名带下划线 |
-| Python（PyPI 0.2.0 / 当前 main） | `>=3.11,<4.0` | `pyproject.toml` 的 `python = "^3.11"`；CI 只跑 3.11 |
-| License（PyPI 0.2.0） | `MIT` | `pyproject.toml` 的 `license = "MIT"`，wheel METADATA 同值 |
+| Python（PyPI 0.2.1 / 当前 main） | `>=3.11,<4.0` | `pyproject.toml` 的 `python = "^3.11"`；CI 只跑 3.11 |
+| License（PyPI 0.2.1） | `MIT` | `pyproject.toml` 的 `license = "MIT"`，wheel METADATA 同值 |
 | 运行时依赖 | `loguru>=0,<1` | 唯一 runtime dependency（Poetry `^0`） |
 | 可选 `usepy` 入口 | `usepy>=0.2.8` | 只有 `from usepy.plugin import useLogger` 需要；不是 use-logger 的运行时依赖 |
 | extras | 无 | FastAPI/uvicorn 示例要自行安装 |
@@ -435,10 +435,10 @@ FastAPI/uvicorn 验收：
 
 ## Version & compatibility
 
-- **基准**：`use-logger 0.2.0`（`pyproject.toml` 版本；当前 main `e719f14`，2026-12-14）。PyPI `0.2.0` wheel 的 `use_logger/` 源码与当前 main 一致。
-- **Python 边界**：当前 main 与 PyPI `0.2.0` 都要求 `>=3.11,<4.0`，`pyproject.toml` classifiers 覆盖 3.11/3.12，CI 只跑 3.11。
+- **基准**：`use-logger 0.2.1`（`pyproject.toml` 版本；当前 main `c05f507`，2026-12-17）。PyPI `0.2.1` wheel 的 `use_logger/` 源码与当前 main 一致。
+- **Python 边界**：当前 main 与 PyPI `0.2.1` 都要求 `>=3.11,<4.0`，`pyproject.toml` classifiers 覆盖 3.11/3.12，CI 只跑 3.11。
 - **依赖边界**：唯一运行时依赖是 `loguru>=0,<1`（Poetry `^0`）；本文件在 loguru 0.8.0 上验证。`usepy` 是 dev 依赖（`^0.2.8`），只有可选的 `usepy.plugin` 入口需要。
 - **示例依赖**：FastAPI/uvicorn 不是本包依赖；本文件的 FastAPI 示例在 `fastapi 0.167.0`、`uvicorn 0.56.0`、Python 3.11.15 上验证。
 - **API 稳定性**：项目仍是 0.x，minor 版本可能承载 breaking change；建议约束为 `use-logger>=0.2.0,<0.3`。
-- **版本读取**：包内没有 `use_logger.__version__`；判断已安装版本用 `importlib.metadata.version("use-logger")`。
+- **版本读取**：`use_logger.__version__` 从已安装包元数据读取（`importlib.metadata`，取不到时兜底 `0.0.0`），不进 `__all__`；也可用 `importlib.metadata.version("use-logger")`。
 - **打包边界**：`skills/use-logger/SKILL.md` 只存在于仓库，不会进入 wheel；wheel 只包含 `use_logger/` 包。
