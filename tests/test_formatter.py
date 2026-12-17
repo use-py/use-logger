@@ -40,4 +40,5 @@ def test_get_extra_info(json_formatter):
         exc_info=None,
     )
     result = json_formatter.get_extra_info(record)
-    assert result == {"levelname": "ERROR", "pathname": "/path/to/file.py"}
+    # Python 3.12+ adds new LogRecord attributes (e.g. taskName), so only assert the keys we care about.
+    assert {"levelname": "ERROR", "pathname": "/path/to/file.py"}.items() <= result.items()
